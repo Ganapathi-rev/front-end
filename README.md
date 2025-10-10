@@ -1,121 +1,198 @@
 # front-end
-Clarifying questions
-
-What technology stack is used in this project? (e.g. React, Angular, Vue, plain HTML/CSS/JS, Node.js backend, etc.)
-
-Are there any build tools, frameworks, bundlers (Webpack, Vite, etc.) used?
-
-Is there a backend / API server, or is this purely frontend (e.g. storing tasks in browser localStorage)?
-
-Do you already have the source code locally that you want to push, or do you want me to generate a skeleton repository from scratch?
-
-Example repository structure & README
-
-In the meantime, here’s a generic template you can adapt. Let’s assume this is a frontend-only Todo app using plain HTML/CSS/JS (or could be adapted for React, etc.).
-
-Directory structure (example)
-todo-app/
-├── .gitignore
-├── README.md
-├── index.html
-├── styles/
-│   └── style.css
-├── scripts/
-│   └── main.js
-├── assets/
-│   └── (images, icons, etc.)
-└── (optional) tests/
-    └── ...
 
 
-If using a framework (e.g. React), it might look like:
+<html>
 
-todo-app/
-├── .gitignore
-├── README.md
-├── package.json
-├── public/
-│   └── index.html
-├── src/
-│   ├── App.jsx (or .js)
-│   ├── index.jsx
-│   ├── components/
-│   ├── styles/
-│   └── ...
-├── assets/
-├── (optional) tests/
-└── (optional) config files (webpack.config.js, etc.)
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384- JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+    <script src="https://kit.fontawesome.com/5f59ca6ad3.js" crossorigin="anonymous"></script>
+</head>
+<style>
+    
+.todos-bg-container {
+    background-color: #f9fbfe;
+    height: 100vh;
+}
 
-Example .gitignore
-node_modules/
-dist/
-build/
-.env
-.DS_Store
+.todos-heading {
+    text-align: center;
+    font-family: "Roboto";
+    font-size: 46px;
+    font-weight: 500;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
 
-Example README.md
-# Todo App
+.create-task-heading {
+    font-family: "Roboto";
+    font-size: 32px;
+    font-weight: 700;
+}
 
-A simple Todo application that allows users to add and manage tasks.
+.create-task-heading-subpart {
+    font-family: "Roboto";
+    font-size: 32px;
+    font-weight: 500;
+}
 
-## Features
+.todo-items-heading {
+    font-family: "Roboto";
+    font-size: 32px;
+    font-weight: 700;
+}
 
-- Create a new task  
-- View / list tasks  
-- Mark tasks as complete / delete tasks  
-- (Optional) Persistent storage (localStorage or backend API)
+.todo-items-heading-subpart {
+    font-family: "Roboto";
+    font-size: 32px;
+    font-weight: 500;
+}
 
-## Tech Stack
+.todo-items-container {
+    margin: 0px;
+    padding: 0px;
+}
 
-- HTML / CSS / JavaScript  
-- (If applicable) Framework: React / Vue / etc.  
-- (If applicable) Bundler / build tool: Webpack / Vite / etc.
+.todo-item-container {
+    margin-top: 15px;
+}
 
-## Folder Structure
+.todo-user-input {
+    background-color: white;
+    width: 100%;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #e4e7eb;
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 15px;
+}
 
+.add-todo-button {
+    color: white;
+    background-color: #4c63b6;
+    font-family: "Roboto";
+    font-size: 18px;
+    border-width: 0px;
+    border-radius: 4px;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-right: 20px;
+    padding-left: 20px;
+}
 
+.label-container {
+    background-color: #e6f6ff;
+    width: 100%;
+    border-style: solid;
+    border-width: 5px;
+    border-color: #096f92;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    border-radius: 4px;
+}
 
-todo-app/
-├── index.html
-├── styles/
-├── scripts/
-└── assets/
+.checkbox-input {
+    width: 20px;
+    height: 20px;
+    margin-top: 12px;
+    margin-right: 12px;
+}
 
+.checkbox-label {
+    font-family: "Roboto";
+    font-size: 16px;
+    font-weight: 400;
+    width: 82%;
+    margin: 0px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-radius: 5px;
+}
 
-(Adapt depending on your stack.)
+.delete-icon-container {
+    text-align: right;
+    width: 18%;
+}
 
-## Getting Started
+.delete-icon {
+    padding: 15px;
+}
+</style>
 
-1. Clone the repository  
-   ```bash
-   git clone https://github.com/your-username/todo-app.git
-   cd todo-app
+<body>
+    <div class="todos-bg-container">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="todos-heading">Todos</h1>
+                    <h1 class="create-task-heading">
+                        Create <span class="create-task-heading-subpart">Task</span>
+                    </h1>
+                    <input type="text" id="todoUserInput" class="todo-user-input" />
+                    <button class="add-todo-button">Add</button>
+                    <h1 class="todo-items-heading">
+                        My <span class="todo-items-heading-subpart">Tasks</span>
+                    </h1>
+                    <ul class="todo-items-container" id="todoItemsContainer"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script>
+    let todoItemsContainer = document.getElementById("todoItemsContainer");
+let todoList = [{
+        text: "Learn HTML"
+    },
+    {
+        text: "Learn CSS"
+    },
+    {
+        text: "Learn JavaScript"
+    }
+];
 
+function createAndAppendTodo(todo) {
+    let todoElement = document.createElement("li");
+    todoElement.classList.add("todo-item-container", "d-flex", "flex-row");
+    todoItemsContainer.appendChild(todoElement);
 
-(If applicable) Install dependencies
+    let inputElement = document.createElement("input");
+    inputElement.type = "checkbox";
+    inputElement.id = "checkboxInput";
+    inputElement.classList.add("checkbox-input");
+    todoElement.appendChild(inputElement);
 
-npm install
+    let labelContainer = document.createElement("div");
+    labelContainer.classList.add("label-container", "d-flex", "flex-row");
+    todoElement.appendChild(labelContainer);
 
+    let labelElement = document.createElement("label");
+    labelElement.setAttribute("for", "checkboxInput");
+    labelElement.classList.add("checkbox-label");
+    labelElement.textContent = todo.text;
+    labelContainer.appendChild(labelElement);
 
-Run the app
+    let deleteIconContainer = document.createElement("div");
+    deleteIconContainer.classList.add("delete-icon-container");
+    labelContainer.appendChild(deleteIconContainer);
 
-For plain HTML/JS: open index.html in browser
+    let deleteIcon = document.createElement("i");
+    deleteIcon.classList.add("far", "fa-trash-alt", "delete-icon");
+    deleteIconContainer.appendChild(deleteIcon);
+}
 
-For React / build-based:
+for (let todo of todoList) {
+    createAndAppendTodo(todo);
+}
+</script>
 
-npm start
-
-Contributing
-
-Feel free to open issues or pull requests.
-
-License
-
-MIT
- (or whichever license you prefer)
-
-
----
-
-If you tell me the stack and whether you have code already, I can *generate a full repository* (all files) and you can just copy/paste or download and push to GitHub. Do you want me to do that?
-::contentReference[oaicite:1]{index=1}
+</html>
